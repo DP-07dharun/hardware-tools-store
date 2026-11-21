@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="HardwareToolsStore.API\HardwareToolsStore.API.csproj" />
+  <Project Path="HardwareToolsStore.Web\HardwareToolsStore.Web.csproj" />
+</Solution>

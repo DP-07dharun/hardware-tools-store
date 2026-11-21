@@ -1,0 +1,29 @@
+:root { --brand: #f59e0b; --brand-dark: #b45309; --ink: #1f2937; }
+body { background: #f6f7f9; color: var(--ink); }
+.navbar-brand .logo { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--brand); color: #111; font-weight: 800; margin-right: .5rem; }
+
+/* Product cards */
+.product-card { border: 0; box-shadow: 0 1px 3px rgba(15, 23, 42, .08); transition: transform .15s ease, box-shadow .15s ease; overflow: hidden; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15, 23, 42, .12); }
+.product-card .card-img-top { aspect-ratio: 4 / 3; object-fit: cover; background: #eef2f7; }
+.product-card .card-title a { color: var(--ink); }
+.product-card .price { font-size: 1.15rem; font-weight: 700; }
+.thumb { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; background: #eef2f7; }
+.detail-img { width: 100%; border-radius: 16px; box-shadow: 0 6px 20px rgba(15, 23, 42, .1); }
+
+/* Login / register */
+.auth-page { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+.auth-hero { background: linear-gradient(135deg, #111827, #374151); color: #fff; padding: 3rem; display: flex; flex-direction: column; justify-content: space-between; }
+.auth-hero h1 { font-weight: 800; font-size: 2.4rem; line-height: 1.15; }
+.auth-hero .accent { color: var(--brand); }
+.auth-hero .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 2rem 0; }
+.auth-hero .mosaic img { width: 100%; border-radius: 12px; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); }
+.auth-form { display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+.auth-form .card { width: 100%; max-width: 420px; border: 0; box-shadow: 0 10px 30px rgba(15, 23, 42, .08); border-radius: 16px; }
+.btn-brand { background: var(--brand); border-color: var(--brand); color: #111; font-weight: 600; }
+.btn-brand:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: #fff; }
+@media (max-width: 900px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-hero { padding: 2rem 1.25rem; }
+  .auth-hero .mosaic { display: none; }
+}

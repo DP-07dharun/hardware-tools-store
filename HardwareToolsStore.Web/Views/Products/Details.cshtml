@@ -1,0 +1,22 @@
+@model ProductVm
+@{ ViewData["Title"] = Model.Name; }
+<a asp-action="Index" class="btn btn-link ps-0">&larr; Back to catalog</a>
+<div class="row g-5 mt-1">
+    <div class="col-md-6"><img src="@Model.ImageOrPlaceholder" alt="@Model.Name" class="detail-img" /></div>
+    <div class="col-md-6">
+        <span class="badge text-bg-light border mb-2">@Model.CategoryName</span>
+        <h2 class="fw-bold">@Model.Name</h2>
+        <p class="lead">@Model.Description</p>
+        <p class="fs-3 fw-bold">@Model.Price.ToString("0.00") &euro;</p>
+        @if (Model.StockQuantity > 0)
+        {
+            <p class="@(Model.StockQuantity < 10 ? "text-danger" : "text-success")">@Model.StockQuantity in stock</p>
+            <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2" style="max-width:340px">
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <input type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" class="form-control" aria-label="Quantity" />
+                <button class="btn btn-brand btn-lg flex-shrink-0">Add to cart</button>
+            </form>
+        }
+        else { <p class="text-danger">Out of stock</p> }
+    </div>
+</div>

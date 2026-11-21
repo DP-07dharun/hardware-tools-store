@@ -1,0 +1,14 @@
+@model OrderVm
+@{ ViewData["Title"] = "Order confirmed"; }
+<div class="alert alert-success">Thank you, @Model.CustomerName! Your order #@Model.Id has been placed.</div>
+<table class="table">
+    <thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead>
+    <tbody>
+    @foreach (var i in Model.Items)
+    {
+        <tr><td>@i.ProductName</td><td>@i.Quantity</td><td>@i.UnitPrice.ToString("0.00") &euro;</td><td>@((i.Quantity * i.UnitPrice).ToString("0.00")) &euro;</td></tr>
+    }
+    </tbody>
+    <tfoot><tr><th colspan="3" class="text-end">Total</th><th>@Model.TotalAmount.ToString("0.00") &euro;</th></tr></tfoot>
+</table>
+<a asp-controller="Products" asp-action="Index" class="btn btn-primary">Back to catalog</a>

@@ -1,0 +1,26 @@
+@model List<ProductVm>
+@{ ViewData["Title"] = "Products"; }
+<div class="d-flex justify-content-between mb-3">
+    <h2>Products</h2>
+    <a asp-action="CreateProduct" class="btn btn-primary align-self-center">Add product</a>
+</div>
+<table class="table table-striped align-middle">
+    <thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td><img src="@p.ImageOrPlaceholder" alt="" class="thumb" /></td>
+            <td>@p.Name</td><td>@p.CategoryName</td><td>@p.Price.ToString("0.00") &euro;</td>
+            <td class="@(p.StockQuantity < 10 ? "text-danger fw-bold" : "")">@p.StockQuantity</td>
+            <td class="text-end">
+                <a asp-action="EditProduct" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <form asp-action="DeleteProduct" method="post" class="d-inline" onsubmit="return confirm('Delete this product?');">
+                    <input type="hidden" name="id" value="@p.Id" />
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

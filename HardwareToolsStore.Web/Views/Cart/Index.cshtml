@@ -1,0 +1,40 @@
+@model List<CartItem>
+@{ ViewData["Title"] = "Cart"; }
+<h2 class="fw-bold mb-3">Your cart</h2>
+@if (!Model.Any())
+{
+    <p class="text-muted">Your cart is empty.</p>
+    <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Browse the catalog</a>
+}
+else
+{
+    <table class="table align-middle">
+        <thead><tr><th>Product</th><th>Unit price</th><th style="width:200px">Quantity</th><th>Total</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var i in Model)
+        {
+            <tr>
+                <td><div class="d-flex align-items-center gap-2">@if (!string.IsNullOrEmpty(i.ImageUrl)) { <img src="@i.ImageUrl" alt="" class="thumb" /> }<span>@i.Name</span></div></td>
+                <td>@i.UnitPrice.ToString("0.00") &euro;</td>
+                <td>
+                    <form asp-action="Update" method="post" class="d-flex gap-2">
+                        <input type="hidden" name="productId" value="@i.ProductId" />
+                        <input type="number" name="quantity" value="@i.Quantity" min="0" class="form-control form-control-sm" />
+                        <button class="btn btn-outline-secondary btn-sm">Update</button>
+                    </form>
+                </td>
+                <td>@i.Total.ToString("0.00") &euro;</td>
+                <td>
+                    <form asp-action="Remove" method="post">
+                        <input type="hidden" name="productId" value="@i.ProductId" />
+                        <button class="btn btn-outline-danger btn-sm">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+        <tfoot><tr><th colspan="3" class="text-end">Total</th><th colspan="2">@Model.Sum(i => i.Total).ToString("0.00") &euro;</th></tr></tfoot>
+    </table>
+    <a asp-controller="Products" asp-action="Index" class="btn btn-outline-secondary">Continue shopping</a>
+    <a asp-action="Checkout" class="btn btn-primary">Checkout</a>
+}

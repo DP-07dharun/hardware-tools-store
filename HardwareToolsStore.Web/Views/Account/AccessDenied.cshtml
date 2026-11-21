@@ -1,0 +1,13 @@
+@{ ViewData["Title"] = "Access denied"; }
+<div class="alert alert-warning">
+    <h4 class="alert-heading">Access denied</h4>
+    @if (User.IsInRole("Admin"))
+    {
+        <p class="mb-0">Checkout is for customer accounts. Log out and log in as a customer to place an order.</p>
+    }
+    else
+    {
+        <p class="mb-0">This page is for store staff only. <a asp-action="AdminLogin">Log in as admin</a>.</p>
+    }
+</div>
+<a asp-controller="Products" asp-action="Index" class="btn btn-primary">Back to catalog</a>

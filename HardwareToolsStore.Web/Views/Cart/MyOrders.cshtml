@@ -1,0 +1,27 @@
+@model List<OrderVm>
+@{ ViewData["Title"] = "My orders"; }
+<h2 class="fw-bold mb-3">My orders</h2>
+@if (!Model.Any())
+{
+    <p class="text-muted">You haven't placed any orders yet.</p>
+    <a asp-controller="Products" asp-action="Index" class="btn btn-brand">Browse the catalog</a>
+}
+@foreach (var o in Model)
+{
+    <div class="card mb-3 border-0 shadow-sm">
+        <div class="card-header bg-white d-flex justify-content-between">
+            <span class="fw-semibold">Order #@o.Id</span>
+            <span class="text-muted small">@o.OrderDate.ToString("yyyy-MM-dd HH:mm") UTC</span>
+        </div>
+        <ul class="list-group list-group-flush">
+            @foreach (var i in o.Items)
+            {
+                <li class="list-group-item d-flex justify-content-between">
+                    <span>@i.Quantity &times; @i.ProductName</span>
+                    <span>@((i.Quantity * i.UnitPrice).ToString("0.00")) &euro;</span>
+                </li>
+            }
+        </ul>
+        <div class="card-footer bg-white text-end fw-bold">Total: @o.TotalAmount.ToString("0.00") &euro;</div>
+    </div>
+}

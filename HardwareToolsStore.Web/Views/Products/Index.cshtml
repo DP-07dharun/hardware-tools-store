@@ -1,0 +1,59 @@
+@model ProductListVm
+@{ ViewData["Title"] = "Catalog"; }
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-3 gap-2">
+    <div>
+        <h2 class="fw-bold mb-0">Catalog</h2>
+        <span class="text-muted">@Model.Products.Count product@(Model.Products.Count == 1 ? "" : "s")</span>
+    </div>
+</div>
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-4">
+        <select name="categoryId" class="form-select" onchange="this.form.submit()" aria-label="Category">
+            <option value="">All categories</option>
+            @foreach (var c in Model.Categories)
+            {
+                <option value="@c.Id" selected="@(Model.SelectedCategoryId == c.Id)">@c.Name</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-5"><input name="search" value="@Model.Search" class="form-control" placeholder="Search products..." aria-label="Search" /></div>
+    <div class="col-md-3"><button class="btn btn-dark w-100">Filter</button></div>
+</form>
+
+@if (!Model.Products.Any())
+{
+    <p class="text-muted">No products found.</p>
+}
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    @foreach (var p in Model.Products)
+    {
+        <div class="col">
+            <div class="card product-card h-100">
+                <a asp-action="Details" asp-route-id="@p.Id"><img src="@p.ImageOrPlaceholder" class="card-img-top" alt="@p.Name" loading="lazy" /></a>
+                <div class="card-body d-flex flex-column">
+                    <span class="badge text-bg-light border align-self-start mb-2">@p.CategoryName</span>
+                    <h5 class="card-title fs-6 fw-semibold mb-1"><a asp-action="Details" asp-route-id="@p.Id" class="text-decoration-none">@p.Name</a></h5>
+                    <p class="card-text text-muted small flex-grow-1">@p.Description</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="price">@p.Price.ToString("0.00") &euro;</span>
+                        @if (p.StockQuantity > 0)
+                        {
+                            <span class="small @(p.StockQuantity < 10 ? "text-danger" : "text-success")">@p.StockQuantity in stock</span>
+                        }
+                        else { <span class="small text-danger">Out of stock</span> }
+                    </div>
+                </div>
+                @if (p.StockQuantity > 0)
+                {
+                    <div class="card-footer bg-white border-0 pt-0 pb-3">
+                        <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="productId" value="@p.Id" />
+                            <input type="number" name="quantity" value="1" min="1" max="@p.StockQuantity" class="form-control" style="max-width:76px" aria-label="Quantity" />
+                            <button class="btn btn-brand flex-grow-1">Add to cart</button>
+                        </form>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,30 @@
+@model List<CategoryVm>
+@{ ViewData["Title"] = "Categories"; }
+<h2 class="mb-3">Categories</h2>
+<form asp-action="SaveCategory" method="post" class="d-flex gap-2 mb-4" style="max-width:420px">
+    <input type="hidden" name="id" value="0" />
+    <input name="name" class="form-control" placeholder="New category name" />
+    <button class="btn btn-primary">Add</button>
+</form>
+<table class="table align-middle" style="max-width:640px">
+    <tbody>
+    @foreach (var c in Model)
+    {
+        <tr>
+            <td>
+                <form asp-action="SaveCategory" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="id" value="@c.Id" />
+                    <input name="name" value="@c.Name" class="form-control form-control-sm" />
+                    <button class="btn btn-sm btn-outline-secondary">Rename</button>
+                </form>
+            </td>
+            <td class="text-end">
+                <form asp-action="DeleteCategory" method="post" onsubmit="return confirm('Delete this category?');">
+                    <input type="hidden" name="id" value="@c.Id" />
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

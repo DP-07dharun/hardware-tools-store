@@ -1,0 +1,33 @@
+@HardwareToolsStore.API_HostAddress = http://localhost:5293
+
+GET {{HardwareToolsStore.API_HostAddress}}/api/categories
+Accept: application/json
+
+###
+
+GET {{HardwareToolsStore.API_HostAddress}}/api/products?categoryId=2
+Accept: application/json
+
+###
+
+GET {{HardwareToolsStore.API_HostAddress}}/api/customers
+Accept: application/json
+
+###
+
+POST {{HardwareToolsStore.API_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "fullName": "Test Customer",
+  "email": "test.customer@example.com",
+  "address": "1 Test Street",
+  "items": [ { "productId": 1, "quantity": 2 } ]
+}
+
+###
+
+GET {{HardwareToolsStore.API_HostAddress}}/api/orders
+Accept: application/json
+
+###

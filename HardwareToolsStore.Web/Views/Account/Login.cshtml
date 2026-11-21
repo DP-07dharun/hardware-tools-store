@@ -1,0 +1,24 @@
+@model LoginVm
+@{ ViewData["Title"] = "Log in"; Layout = "_AuthLayout"; }
+<div class="card p-4">
+    <h2 class="h3 fw-bold mb-1">Welcome back</h2>
+    <p class="text-muted mb-4">Log in to your account to start shopping.</p>
+    @if (TempData["Success"] is string ok) { <div class="alert alert-success">@ok</div> }
+    <form asp-action="Login" method="post" novalidate>
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control form-control-lg" autocomplete="email" autofocus />
+            <span asp-validation-for="Email" class="text-danger small"></span>
+        </div>
+        <div class="mb-4">
+            <label asp-for="Password" class="form-label"></label>
+            <input asp-for="Password" class="form-control form-control-lg" autocomplete="current-password" />
+            <span asp-validation-for="Password" class="text-danger small"></span>
+        </div>
+        <button class="btn btn-brand btn-lg w-100">Log in</button>
+    </form>
+    <p class="text-center mt-4 mb-1">New here? <a asp-action="Register" class="fw-semibold">Create an account</a></p>
+    <p class="text-center small mb-0"><a asp-action="AdminLogin" class="text-muted">Staff / admin login</a></p>
+</div>

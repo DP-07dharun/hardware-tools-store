@@ -1,0 +1,30 @@
+# Visual Studio temporary files
+.vs/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# User-specific project settings
+*.csproj.user
+*.suo
+*.user
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local development secrets
+secrets.json
+
+# Local database files
+*.mdf
+*.ldf
+
+# Local configuration overrides
+appsettings.Local.json
+appsettings.*.local.json
+
+# Visual Studio user-specific settings
+*.rsuser
