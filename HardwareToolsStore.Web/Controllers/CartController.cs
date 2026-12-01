@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace HardwareToolsStore.Web.Controllers;
 
+[Authorize(Roles = "Customer")]
 public class CartController(StoreApiClient api) : Controller
 {
     private const string Key = "cart";
@@ -73,8 +74,8 @@ public class CartController(StoreApiClient api) : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    // Checkout is for customer accounts; details come from the logged-in customer.
-    [HttpGet, Authorize(Roles = "Customer")]
+    // Checkout details come from the logged-in customer.
+    [HttpGet]
     public IActionResult Checkout()
     {
         if (GetCart().Count == 0) return RedirectToAction(nameof(Index));
@@ -86,7 +87,7 @@ public class CartController(StoreApiClient api) : Controller
         });
     }
 
-    [HttpPost, Authorize(Roles = "Customer")]
+    [HttpPost]
     public async Task<IActionResult> Checkout(CheckoutVm model)
     {
         var cart = GetCart();
@@ -110,16 +111,13 @@ public class CartController(StoreApiClient api) : Controller
     public async Task<IActionResult> Confirmation(int id)
     {
         var order = await api.GetOrderAsync(id);
-        if (order is null || !CanSee(order)) return NotFound();
+        if (order is null || order.CustomerId != CurrentCustomerId()) return NotFound();
         return View(order);
     }
 
     // ---------- My orders ----------
-    [Authorize(Roles = "Customer")]
     public async Task<IActionResult> MyOrders() => View(await api.GetOrdersAsync(CurrentCustomerId()));
 
     private int? CurrentCustomerId() =>
         int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : null;
-
-    private bool CanSee(OrderVm order) => User.IsInRole("Admin") || order.CustomerId == CurrentCustomerId();
 }

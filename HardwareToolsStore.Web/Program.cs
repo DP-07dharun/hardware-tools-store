@@ -40,6 +40,13 @@ app.UseStaticFiles(); // product images and CSS are public (served before author
 app.UseRouting();
 app.UseSession();
 app.UseAuthentication();
+
+// Staff have no shop: the home page sends them to the admin area.
+app.Use(async (context, next) =>
+{
+    if (context.Request.Path == "/" && context.User.IsInRole("Admin")) context.Response.Redirect("/Admin");
+    else await next();
+});
 app.UseAuthorization();
 app.MapControllerRoute(name: "default", pattern: "{controller=Products}/{action=Index}/{id?}");
 app.Run();

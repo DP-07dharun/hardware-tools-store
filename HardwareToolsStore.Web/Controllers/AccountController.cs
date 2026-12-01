@@ -15,7 +15,7 @@ public class AccountController(IConfiguration config, StoreApiClient api) : Cont
     [HttpGet]
     public IActionResult Login(string? returnUrl)
     {
-        if (User.Identity?.IsAuthenticated == true) return RedirectToAction("Index", "Products");
+        if (User.Identity?.IsAuthenticated == true) return RedirectToAction("Index", User.IsInRole("Admin") ? "Admin" : "Products");
         return View(new LoginVm { ReturnUrl = returnUrl });
     }
 
@@ -68,7 +68,10 @@ public class AccountController(IConfiguration config, StoreApiClient api) : Cont
                 new Claim(ClaimTypes.Name, "Administrator"),
                 new Claim(ClaimTypes.Role, "Admin")
             });
-            return Url.IsLocalUrl(returnUrl) ? Redirect(returnUrl) : RedirectToAction("Index", "Admin");
+            // Only admin pages: the shop pages are for customers.
+            return Url.IsLocalUrl(returnUrl) && returnUrl.StartsWith("/Admin", StringComparison.OrdinalIgnoreCase)
+                ? Redirect(returnUrl)
+                : RedirectToAction("Index", "Admin");
         }
         ViewBag.Error = "Invalid username or password.";
         ViewBag.ReturnUrl = returnUrl;

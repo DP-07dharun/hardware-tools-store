@@ -3,11 +3,18 @@
     <h4 class="alert-heading">Access denied</h4>
     @if (User.IsInRole("Admin"))
     {
-        <p class="mb-0">Checkout is for customer accounts. Log out and log in as a customer to place an order.</p>
+        <p class="mb-0">The shop is for customer accounts. Log out and log in as a customer to browse or order.</p>
     }
     else
     {
         <p class="mb-0">This page is for store staff only. <a asp-action="AdminLogin">Log in as admin</a>.</p>
     }
 </div>
-<a asp-controller="Products" asp-action="Index" class="btn btn-primary">Back to catalog</a>
+@if (User.IsInRole("Admin"))
+{
+    <a asp-controller="Admin" asp-action="Index" class="btn btn-primary">Back to administration</a>
+}
+else
+{
+    <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Back to catalog</a>
+}

@@ -1,9 +1,12 @@
 using HardwareToolsStore.Web.Models;
 using HardwareToolsStore.Web.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace HardwareToolsStore.Web.Controllers;
 
+// The shop is for customers; staff work in the Admin area.
+[Authorize(Roles = "Customer")]
 public class ProductsController(StoreApiClient api) : Controller
 {
     public async Task<IActionResult> Index(int? categoryId, string? search)
@@ -24,6 +27,6 @@ public class ProductsController(StoreApiClient api) : Controller
         return p is null ? NotFound() : View(p);
     }
 
-    [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+    [AllowAnonymous]
     public IActionResult Error() => View();
 }
