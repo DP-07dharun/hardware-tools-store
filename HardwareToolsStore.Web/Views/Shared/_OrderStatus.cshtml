@@ -1,0 +1,10 @@
+@model OrderVm
+@if (Model.IsDelivered)
+{
+    <span class="badge text-bg-success">Delivered</span>
+    <small class="text-muted d-block">@Model.DeliveredAt!.Value.ToString("yyyy-MM-dd HH:mm") UTC</small>
+}
+else
+{
+    <span class="badge text-bg-warning">Not delivered</span>
+}

@@ -95,6 +95,14 @@ public class AdminController(StoreApiClient api) : Controller
     }
 
     [HttpPost]
+    public async Task<IActionResult> DeliverOrder(int id, bool fromDetails = false)
+    {
+        var error = await api.DeliverOrderAsync(id);
+        if (error is null) TempData["Success"] = $"Order #{id} marked as delivered."; else TempData["Error"] = error;
+        return fromDetails ? RedirectToAction(nameof(OrderDetails), new { id }) : RedirectToAction(nameof(Orders));
+    }
+
+    [HttpPost]
     public async Task<IActionResult> DeleteOrder(int id)
     {
         var error = await api.DeleteOrderAsync(id);

@@ -2,19 +2,27 @@
 @{ ViewData["Title"] = "Orders"; }
 <h2 class="mb-3">Customer orders</h2>
 <table class="table table-striped align-middle">
-    <thead><tr><th>#</th><th>Date (UTC)</th><th>Customer</th><th>Items</th><th>Total</th><th></th></tr></thead>
+    <thead><tr><th>#</th><th>Date (UTC)</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
     <tbody>
     @foreach (var o in Model)
     {
         <tr>
             <td>@o.Id</td><td>@o.OrderDate.ToString("yyyy-MM-dd HH:mm")</td><td>@o.CustomerName<br /><small class="text-muted">@o.Email</small></td>
             <td>@o.Items.Sum(i => i.Quantity)</td><td>@o.TotalAmount.ToString("0.00") &euro;</td>
-            <td class="text-end">
+            <td><partial name="_OrderStatus" model="o" /></td>
+            <td class="text-end text-nowrap">
                 <a asp-action="OrderDetails" asp-route-id="@o.Id" class="btn btn-sm btn-outline-secondary">Details</a>
-                <form asp-action="DeleteOrder" method="post" class="d-inline" onsubmit="return confirm('Cancel this order and restore stock?');">
-                    <input type="hidden" name="id" value="@o.Id" />
-                    <button class="btn btn-sm btn-outline-danger">Cancel</button>
-                </form>
+                @if (!o.IsDelivered)
+                {
+                    <form asp-action="DeliverOrder" method="post" class="d-inline" onsubmit="return confirm('Mark order #@o.Id as delivered?');">
+                        <input type="hidden" name="id" value="@o.Id" />
+                        <button class="btn btn-sm btn-success">Mark delivered</button>
+                    </form>
+                    <form asp-action="DeleteOrder" method="post" class="d-inline" onsubmit="return confirm('Cancel this order and restore stock?');">
+                        <input type="hidden" name="id" value="@o.Id" />
+                        <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                    </form>
+                }
             </td>
         </tr>
     }

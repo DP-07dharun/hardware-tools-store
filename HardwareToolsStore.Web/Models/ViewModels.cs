@@ -69,6 +69,8 @@ public class OrderVm
     public int Id { get; set; }
     public DateTime OrderDate { get; set; }
     public decimal TotalAmount { get; set; }
+    public DateTime? DeliveredAt { get; set; }
+    public bool IsDelivered => DeliveredAt.HasValue;
     public int CustomerId { get; set; }
     public string CustomerName { get; set; } = string.Empty;
     public string Email { get; set; } = string.Empty;

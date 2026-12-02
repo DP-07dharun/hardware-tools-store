@@ -59,6 +59,8 @@ public class StoreApiClient(HttpClient http)
         return r.IsSuccessStatusCode ? await r.Content.ReadFromJsonAsync<OrderVm>() : null;
     }
 
+    public Task<string?> DeliverOrderAsync(int id) => SendAsync(HttpMethod.Post, $"api/orders/{id}/deliver");
+
     public Task<string?> DeleteOrderAsync(int id) => SendAsync(HttpMethod.Delete, $"api/orders/{id}");
 
     public async Task<(OrderVm? Order, string? Error)> CreateOrderAsync(CheckoutVm customer, IEnumerable<CartItem> cart)

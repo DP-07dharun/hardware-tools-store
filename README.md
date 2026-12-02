@@ -32,7 +32,7 @@ The solution is split into two independent applications — a **REST Web API** t
 | Product pages with price and live stock | Manage categories |
 | Session shopping cart (quantities capped by stock) | Adjust stock levels |
 | Checkout pre-filled from the account | View every order and its lines |
-| "My orders" history | Cancel an order (stock is restored) |
+| "My orders" history, with the delivery status | Mark an order as delivered, or cancel it (stock is restored) |
 
 ## Screenshots
 
@@ -68,7 +68,7 @@ erDiagram
     Category { int Id string Name }
     Product { int Id string Name string Description decimal Price int StockQuantity string ImageUrl int CategoryId }
     Customer { int Id string FullName string Email string Address string PasswordHash }
-    Order { int Id datetime OrderDate decimal TotalAmount int CustomerId }
+    Order { int Id datetime OrderDate decimal TotalAmount datetime DeliveredAt int CustomerId }
     OrderItem { int Id int OrderId int ProductId int Quantity decimal UnitPrice }
 ```
 
@@ -86,7 +86,8 @@ erDiagram
 | `GET` `POST` `PUT` `DELETE` | `/api/customers/{id}` | Customer CRUD |
 | `GET` | `/api/orders?customerId=` | List orders (optionally for one customer) |
 | `POST` | `/api/orders` | Checkout: create order, update stock |
-| `DELETE` | `/api/orders/{id}` | Cancel order, restore stock |
+| `POST` | `/api/orders/{id}/deliver` | Mark an order as delivered |
+| `DELETE` | `/api/orders/{id}` | Cancel order, restore stock (not once delivered) |
 
 Try them in Swagger at `http://localhost:5293/swagger` or with [`HardwareToolsStore.API.http`](HardwareToolsStore.API/HardwareToolsStore.API.http).
 

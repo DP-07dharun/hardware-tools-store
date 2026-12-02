@@ -6,6 +6,9 @@ public class Order
     public DateTime OrderDate { get; set; }
     public decimal TotalAmount { get; set; }
 
+    // Set by an administrator when the order has been delivered; null = not delivered yet.
+    public DateTime? DeliveredAt { get; set; }
+
     public int CustomerId { get; set; }
     public Customer? Customer { get; set; }
 

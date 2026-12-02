@@ -10,7 +10,10 @@
 {
     <div class="card mb-3 border-0 shadow-sm">
         <div class="card-header bg-white d-flex justify-content-between">
-            <span class="fw-semibold">Order #@o.Id</span>
+            <span>
+                <span class="fw-semibold me-2">Order #@o.Id</span>
+                <span class="badge @(o.IsDelivered ? "text-bg-success" : "text-bg-warning")">@(o.IsDelivered ? "Delivered" : "Not delivered yet")</span>
+            </span>
             <span class="text-muted small">@o.OrderDate.ToString("yyyy-MM-dd HH:mm") UTC</span>
         </div>
         <ul class="list-group list-group-flush">

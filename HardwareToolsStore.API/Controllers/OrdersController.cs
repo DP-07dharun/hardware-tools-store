@@ -16,6 +16,7 @@ public class OrdersController(StoreDbContext db) : ControllerBase
         Id = o.Id,
         OrderDate = o.OrderDate,
         TotalAmount = o.TotalAmount,
+        DeliveredAt = o.DeliveredAt,
         CustomerId = o.CustomerId,
         CustomerName = o.Customer!.FullName,
         Email = o.Customer!.Email,
@@ -103,12 +104,28 @@ public class OrdersController(StoreDbContext db) : ControllerBase
         return CreatedAtAction(nameof(Get), new { id = order.Id }, dto);
     }
 
+    // POST api/orders/5/deliver : the administrator marks the order as delivered
+    [HttpPost("{id:int}/deliver")]
+    public async Task<IActionResult> Deliver(int id)
+    {
+        var order = await db.Orders.FindAsync(id);
+        if (order is null) return NotFound();
+        if (order.DeliveredAt is not null)
+            return Conflict(new { message = $"Order #{id} has already been delivered." });
+
+        order.DeliveredAt = DateTime.UtcNow;
+        await db.SaveChangesAsync();
+        return NoContent();
+    }
+
     // DELETE api/orders/5 : cancels the order and puts the stock back
     [HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id)
     {
         var order = await db.Orders.Include(o => o.Items).ThenInclude(i => i.Product).FirstOrDefaultAsync(o => o.Id == id);
         if (order is null) return NotFound();
+        if (order.DeliveredAt is not null)
+            return Conflict(new { message = "A delivered order cannot be cancelled." });
 
         foreach (var item in order.Items)
             if (item.Product is not null) item.Product.StockQuantity += item.Quantity;

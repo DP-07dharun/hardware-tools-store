@@ -31,3 +31,7 @@ GET {{HardwareToolsStore.API_HostAddress}}/api/orders
 Accept: application/json
 
 ###
+
+POST {{HardwareToolsStore.API_HostAddress}}/api/orders/1/deliver
+
+###

@@ -1,7 +1,18 @@
 @model OrderVm
 @{ ViewData["Title"] = "Order #" + Model.Id; }
 <a asp-action="Orders" class="btn btn-link ps-0">&larr; All orders</a>
-<h2>Order #@Model.Id</h2>
+<div class="d-flex align-items-center gap-3 mb-2">
+    <h2 class="mb-0">Order #@Model.Id</h2>
+    <div><partial name="_OrderStatus" model="Model" /></div>
+    @if (!Model.IsDelivered)
+    {
+        <form asp-action="DeliverOrder" method="post" class="ms-auto" onsubmit="return confirm('Mark this order as delivered?');">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="fromDetails" value="true" />
+            <button class="btn btn-success">Mark as delivered</button>
+        </form>
+    }
+</div>
 <p>@Model.OrderDate.ToString("yyyy-MM-dd HH:mm") UTC<br />@Model.CustomerName &middot; @Model.Email<br />@Model.Address</p>
 <table class="table">
     <thead><tr><th>Product</th><th>Qty</th><th>Unit price</th><th>Total</th></tr></thead>
